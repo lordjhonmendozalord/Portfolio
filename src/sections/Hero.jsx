@@ -1,3 +1,9 @@
+import { Button } from "@/components/Button";
+import { ArrowRight, FolderGit2 } from "lucide-react";
+import { AnimatedBorderButton } from "@/components/AnimatedBorderButton";
+import GithubIcon from "@/assets/github-icon.svg"
+import LinkedinIcon from "@/assets/linkedin-icon.svg"
+
 export const Hero = () => {
     return (
         <section className="relative min-h-screen flex items-center overflow-hidden">
@@ -10,7 +16,7 @@ export const Hero = () => {
             {/* Green Dots */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 {[...Array(30)].map((_, i) => (
-                    <div className="absolute w-1.5 h-1.5 rounded-full opacity-60" 
+                    <div className="absolute w-1.5 h-1.5 rounded-full opacity-60" key={i}
                         style={{
                             backgroundColor: "#20B2A6",
                             left: `${Math.random() * 100}%`,
@@ -22,9 +28,53 @@ export const Hero = () => {
             </div>
 
             {/* Content */}
-            <div>
-                <div>
+            <div className="container mx-auto px-6 pt-32 pb-20 relative z-10">
+                <div className="grid lg:grid-cols-2 gap-12 items-center">
                     {/* Left Column - Text Content */}
+                    <div className="space-y-8">
+                        <div className="animate-fade-in">
+                            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-primary">
+                                <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+                                Full Stack Developer • React Specialist
+                            </span>
+                        </div>
+
+                        {/* Headline */}
+                        <div className="space-y-4">
+                            <h1 className="text-5-xl md:text-6xl lg:text-7xl font-bold leading-tight animate-fade-in animation-delay-100">
+                                Crafting <span className="text-primary glow-text">digital</span>
+                                <br />
+                                experience with
+                                <br />
+                                <span className="font-serif italic font-normal text-white">
+                                    precision.
+                                </span>
+                            </h1>
+                            <p className="text-lg text-muted-foreground max-w-lg animate-fade-in animation-delay-200">
+                                Hi, I'm Lord Jhon Mendoza — a full stack developer specializing in React, Laravel, Tailwind. 
+                                I build scalabe, performant web application that users love.
+                            </p>
+                        </div>
+
+                        {/* CTAs */}
+                        <div className="flex flex-wrap gap-4 animate-fade-in animation-delay-300">
+                            <Button size="lg">
+                                Contact Me <ArrowRight className="w-5 h-5"/>
+                            </Button>
+                            <AnimatedBorderButton />
+                        </div>
+
+                        {/* Social Links */}
+                        <div className="flex items-center gap-4 animate-fade-in animation-delay-400">
+                            <span className="text-sm text-muted-foreground">Follow Me: </span>
+                            <a href="https://github.com/lordjhonmendozalord" target="_blank" className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all duration-300">
+                                <img src={GithubIcon} className="w-5 h-5"></img>
+                            </a>
+                            <a href="#" target="_blank" className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all duration-300">
+                                <img src={LinkedinIcon} className="w-5 h-5"></img>
+                            </a>
+                        </div>
+                    </div>
                     {/* Right Column - Profile Image */}
                 </div>
             </div>
